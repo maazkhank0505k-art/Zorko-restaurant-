@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>ZORKO — Food, Fun & Rewards</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--text:#f8fafc;--muted:#9aa8c0;--orange:#ff7a32;--yellow:#ffd166;--line:rgba(255,255,255,.09);--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#26304e 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:950;letter-spacing:1.5px;font-size:24px}.logo span{color:var(--orange)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a{color:inherit;text-decoration:none}.coinpill{background:#2b2c39;border:1px solid #63512b;padding:9px 13px;border-radius:30px;color:var(--yellow);font-weight:800}
+.hero{padding:54px 0 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}.eyebrow{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0}.hero p{color:var(--muted);max-width:510px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,#ff9b45,#ff6335);color:#1b1420}.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}.heroart{min-height:260px;border-radius:26px;background:linear-gradient(145deg,#ff8b3d,#d83d35 58%,#552a58);display:grid;place-items:center;font-size:116px;box-shadow:0 24px 70px #0006;position:relative;overflow:hidden}.heroart:after{content:"FRESH • FUN • REWARDS";position:absolute;bottom:20px;right:20px;font-size:11px;letter-spacing:2px;font-weight:900;color:#fff9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 44px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{font-size:22px}.stat small{display:block;color:var(--muted);margin-top:4px}
+section{padding:22px 0 38px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.sectionhead h2{margin:4px 0;font-size:28px}.sectionhead p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.food,.game,.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.food .emoji{height:145px;display:grid;place-items:center;font-size:72px;background:linear-gradient(135deg,#27334d,#1b263c)}.foodbody{padding:16px}.food h3,.game h3{margin:0 0 6px}.food p,.game p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}.price{font-weight:900;color:var(--yellow)}.foodfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}.add{background:#ff7a32;border:0;color:#1b1420;border-radius:10px;padding:9px 13px;font-weight:900;cursor:pointer}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:15px}.game{padding:20px}.gameicon{font-size:40px;margin-bottom:10px}.game button{background:#263650;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.game button:hover,.btn:hover,.add:hover{filter:brightness(1.1)}
+.board{padding:18px}.rank{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--muted)}.rank:last-child{border:0}.rank b{color:white}.rank em{font-style:normal;color:var(--yellow);font-weight:800}
+.cart{position:fixed;right:18px;bottom:18px;width:min(370px,calc(100vw - 36px));background:#172139;border:1px solid #44516b;border-radius:18px;padding:16px;box-shadow:0 18px 60px #0009;z-index:4}.carthead{display:flex;justify-content:space-between;align-items:center}.carthead h3{margin:0}.cartitems{max-height:150px;overflow:auto;color:var(--muted);font-size:13px}.cartline{display:flex;justify-content:space-between;padding:7px 0}.total{display:flex;justify-content:space-between;font-weight:900;padding:10px 0;border-top:1px solid var(--line)}.cart input{width:100%;background:#0d1528;border:1px solid var(--line);color:white;border-radius:9px;padding:10px;margin:5px 0}.cart .btn{width:100%;margin-top:8px}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+footer{padding:35px 0 120px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}.tag{display:inline-block;background:#27334d;color:#c8d4e9;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.heroart{min-height:190px;font-size:85px}.grid{grid-template-columns:1fr 1fr}.games{grid-template-columns:1fr}.navlinks{display:none}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.cart{right:10px;bottom:10px;width:calc(100vw - 20px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><div class="logo">ZOR<span>KO</span></div><nav class="navlinks"><a href="#menu">Menu</a><a href="#games">Play & Earn</a><a href="#leaderboard">Leaderboard</a></nav><div class="coinpill">🪙 <span id="coinTop">120</span> coins</div></header>
+<main>
+<div class="hero"><div><div class="eyebrow">Good food. Great mood.</div><h1>Crave it.<br><span style="color:var(--orange)">Play it.</span><br>Earn it.</h1><p>Your favourite bites and a little friendly competition — all in one place. Explore the menu, add your picks to the cart, and try a quick game to collect demo coins.</p><div class="actions"><a href="#menu"><button class="btn">Explore menu →</button></a><a href="#games"><button class="btn secondary">Play a game 🎮</button></a></div></div><div class="heroart">🍔🍟🥤</div></div>
+<div class="stats"><div class="stat"><strong>🍔 Fresh picks</strong><small>Food menu preview</small></div><div class="stat"><strong>🎮 Mini games</strong><small>Play for demo coins</small></div><div class="stat"><strong>🏆 Top players</strong><small>Friendly leaderboard</small></div></div>
+<section id="menu"><div class="sectionhead"><div><div class="eyebrow">Hungry?</div><h2>Popular on the menu</h2><p>Sample items and prices — confirm with the restaurant before launch.</p></div><span class="tag">ORDER DEMO</span></div><div class="grid" id="foodGrid"></div></section>
+<section id="games"><div class="sectionhead"><div><div class="eyebrow">Take a break</div><h2>Play & collect coins</h2><p>Try a quick mini challenge. Coins here are demo-only.</p></div><span class="coinpill">🪙 <span id="coinGame">120</span> coins</span></div><div class="games">
+<div class="game"><div class="gameicon">🎯</div><h3>Lucky Number</h3><p>Pick a number from 1 to 5. Match the secret number and win 20 demo coins.</p><button onclick="playLucky()">Play challenge</button></div>
+<div class="game"><div class="gameicon">⚡</div><h3>Quick Tap</h3><p>Tap the button to claim a small daily-style demo reward. One reward per page session.</p><button id="tapReward" onclick="claimTap()">Claim 10 coins</button></div></div><p id="gameMessage" class="note" aria-live="polite"></p></section>
+<section id="leaderboard"><div class="sectionhead"><div><div class="eyebrow">Community</div><h2>Coin leaderboard</h2><p>Sample player names and scores for this prototype.</p></div><span class="tag">DEMO DATA</span></div><div class="board" id="leaderRows"></div></section>
+</main>
+<footer>© ZORKO concept demo · This is an independent preview, not the restaurant’s live website. Menu, prices, contact details, rewards and permissions must be approved by the owner before launch.</footer>
+</div>
+<aside class="cart"><div class="carthead"><h3>🛒 Your cart</h3><span class="tag" id="cartCount">0 items</span></div><div class="cartitems" id="cartItems">Your cart is empty.</div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div><input id="customerName" placeholder="Your name"><input id="customerPhone" placeholder="Mobile number" inputmode="numeric"><input id="customerAddress" placeholder="Delivery address"><button class="btn" onclick="sendOrder()">Send order on WhatsApp</button><div class="note">Demo only: WhatsApp number is not connected yet. No payment is collected on this page.</div></aside>
+<script>
+const foods=[
+{name:"Classic Zinger Burger",desc:"Crispy, saucy and satisfying.",price:129,emoji:"🍔"},
+{name:"Loaded Masala Fries",desc:"Golden fries with a spicy twist.",price:99,emoji:"🍟"},
+{name:"Cheesy Pizza",desc:"A cheesy favourite to share.",price:199,emoji:"🍕"},
+{name:"Paneer Wrap",desc:"Soft wrap with a tasty filling.",price:139,emoji:"🌯"},
+{name:"Cold Coffee",desc:"Chilled and creamy.",price:89,emoji:"🥤"},
+{name:"Choco Sundae",desc:"A sweet finish to your meal.",price:79,emoji:"🍨"}
+];
+let cart=[],coins=120,tapUsed=false;
+const money=n=>"₹"+n;
+document.getElementById("foodGrid").innerHTML=foods.map((f,i)=>`<article class="food"><div class="emoji">${f.emoji}</div><div class="foodbody"><h3>${f.name}</h3><p>${f.desc}</p><div class="foodfoot"><span class="price">${money(f.price)}</span><button class="add" onclick="addItem(${i})">+ Add</button></div></div></article>`).join("");
+function addItem(i){let item=cart.find(x=>x.i===i);if(item)item.qty++;else cart.push({i,qty:1});renderCart()}
+function renderCart(){let count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+foods[x.i].price*x.qty,0);document.getElementById("cartCount").textContent=count+" items";document.getElementById("cartTotal").textContent=money(total);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span>${foods[x.i].name} × ${x.qty}</span><span>${money(foods[x.i].price*x.qty)}</span></div>`).join(""):"Your cart is empty."}
+function syncCoins(){document.getElementById("coinTop").textContent=coins;document.getElementById("coinGame").textContent=coins}
+function playLucky(){let pick=Math.floor(Math.random()*5)+1,secret=Math.floor(Math.random()*5)+1;if(pick===secret){coins+=20;document.getElementById("gameMessage").textContent="🎉 Match! You won 20 demo coins. (Your pick: "+pick+")"}else{document.getElementById("gameMessage").textContent="Nice try! Secret number was "+secret+". Try again."}syncCoins()}
+function claimTap(){if(tapUsed){document.getElementById("gameMessage").textContent="You already claimed this demo reward in this session.";return}tapUsed=true;coins+=10;syncCoins();document.getElementById("tapReward").textContent="Reward claimed ✓";document.getElementById("gameMessage").textContent="✨ 10 demo coins added to your balance."}
+const players=[["Aarav",980],["Riya",850],["Zoya",720],["Kabir",640],["Ishaan",510]];
+document.getElementById("leaderRows").innerHTML=players.map((p,i)=>`<div class="rank"><span><b>${["🥇","🥈","🥉","4.","5."][i]} ${p[0]}</b></span><em>${p[1].toLocaleString("en-IN")} 🪙</em></div>`).join("");
+function sendOrder(){if(!cart.length){alert("Please add at least one item first.");return}let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();if(!name||!phone||!address){alert("Please fill in your name, mobile number and delivery address.");return}let lines=cart.map(x=>`${foods[x.i].name} x ${x.qty} = ${money(foods[x.i].price*x.qty)}`).join("\n");let msg=`ZORKO DEMO ORDER\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\n${lines}\nTotal: ${document.getElementById("cartTotal").textContent}\n\nPlease confirm availability and delivery.`;alert("Demo order prepared. To activate WhatsApp, the restaurant owner must provide and approve the official WhatsApp number. No order has been sent.");}
+</script>
+</body></html>
